@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS `horse_breedings` (
+    `id`               INT AUTO_INCREMENT PRIMARY KEY,
+    `citizenid`        VARCHAR(50) NOT NULL,
+    `male_horseid`     VARCHAR(20) NOT NULL,
+    `female_horseid`   VARCHAR(20) NOT NULL,
+    `male_model`       VARCHAR(50) NOT NULL,
+    `female_model`     VARCHAR(50) NOT NULL,
+    `baby_model`       VARCHAR(50) DEFAULT NULL,
+    `baby_gender`      VARCHAR(20) DEFAULT NULL,
+    `baby_name`        VARCHAR(255) DEFAULT NULL,
+    `baby_horseid`     VARCHAR(20) DEFAULT NULL,
+    `status`           VARCHAR(20) DEFAULT 'breeding',
+    `claimed`          TINYINT     DEFAULT 0,
+    `started_at`       INT         DEFAULT NULL,
+    `finish_at`        INT         DEFAULT NULL,
+    `baby_birth_time`  INT         DEFAULT NULL,
+    `baby_adult_time`  INT         DEFAULT NULL,
+    INDEX `idx_citizenid` (`citizenid`),
+    INDEX `idx_status`    (`status`),
+    INDEX `idx_baby_id`   (`baby_horseid`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
